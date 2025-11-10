@@ -1,0 +1,31 @@
+            const tbody = document.getElementById('history-table');
+            if (verifiedHistory.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Nenhum</td></tr>';
+                return;
+            }
+            tbody.innerHTML = verifiedHistory.slice(-50).reverse().map(s => `
+                <tr>
+                    <td>${s.entrada_hhmm}</td>
+                    <td>${s.ativo}</td>
+                    <td>${s.acao}</td>
+                    <td>${s.timeframe}</td>
+                    <td><span class="${s.resultado.toLowerCase()}">${s.resultado}</span></td>
+                </tr>
+            `).join('');
+        }
+        function updateStats() {
+            const wins = verifiedHistory.filter(s => s.resultado === 'Win').length;
+            const losses = verifiedHistory.filter(s => s.resultado === 'Loss').length;
+            const total = verifiedHistory.length;
+            const wr = total > 0 ? ((wins / total) * 100).toFixed(0) : 0;
+            
+            document.getElementById('verified-count').textContent = total;
+            document.getElementById('win-rate').textContent = wr + '%';
+            document.getElementById('total-wins').textContent = wins;
+            document.getElementById('total-losses').textContent = losses;
+            document.getElementById('pending-count').textContent = pendingSignals.length;
+        }
+        updateStats();
+    </script>
+</body>
+</html>
